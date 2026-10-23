@@ -8,6 +8,9 @@ import (
 )
 
 func main() {
+	if len(os.Args) < 2 {
+		log.Fatal("exiting, no args given give a twitch username")
+	}
 	// {streamlink --twitch-low-latency https://www.twitch.tv/$args best
 	cmd := exec.Command("streamlink", "--twitch-low-latency", "https://www.twitch.tv/"+os.Args[1], "--title", "{author} - {category} - {title}", "best")
 	// rundll32 url.dll,FileProtocolHandler https://www.google.com
