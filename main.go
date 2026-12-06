@@ -2,10 +2,11 @@ package main
 
 import (
 	"fmt"
-	"github.com/jrabbit/streamutil/run"
 	"log"
 	"os"
 	"os/exec"
+
+	"github.com/jrabbit/streamutil/run"
 )
 
 func main() {
@@ -13,7 +14,13 @@ func main() {
 		log.Fatal("exiting, no args given give a twitch username")
 	}
 	// {streamlink --twitch-low-latency https://www.twitch.tv/$args best
-	cmd := exec.Command("streamlink", "--twitch-low-latency", "https://www.twitch.tv/"+os.Args[1], "--title", "{author} - {category} - {title}", "best")
+	// windowsing
+	// Start-Process -FilePath "streamlink" -ArgumentList " --twitch-low-latency https://www.twitch.tv/hannahreloaded best" -WindowStyle Hidden
+
+	arg_list := fmt.Sprintf("-ArgumentList '--twitch-low-latency https://www.twitch.tv/%s --title '{author} - {category} - {title}' best'", os.Args[1])
+	cmd := exec.Command("pwsh", "-Command", "Start-Process", "-FilePath 'streamlink'", arg_list, "-WindowStyle Hidden")
+	// cmd := exec.Command("pwsh", "-Command Start-Process", "-FilePath 'streamlink'", "-ArgumentList '--twitch-low-latency https://www.twitch.tv/hannahreloaded best'", "-WindowStyle Hidden")
+	// 	"--twitch-low-latency", "https://www.twitch.tv/"+os.Args[1], "--title", "{author} - {category} - {title}", "best")
 	// rundll32 url.dll,FileProtocolHandler https://www.google.com
 	target := fmt.Sprintf("www.twitch.tv/popout/%s/chat?popout=", os.Args[1])
 	cmd2 := exec.Command("rundll32", "url.dll,FileProtocolHandler", target)

@@ -1,16 +1,17 @@
 package run
 
 import (
-	"golang.org/x/sys/windows"
 	"log"
 	"os/exec"
 	"syscall"
+
+	"golang.org/x/sys/windows"
 )
 
 func RunThat(that *exec.Cmd) {
 	that.SysProcAttr = &syscall.SysProcAttr{
-		HideWindow: true,
-		CreationFlags: windows.DETACHED_PROCESS | windows.CREATE_NEW_PROCESS_GROUP,
+		HideWindow:    true,
+		CreationFlags: windows.CREATE_NEW_PROCESS_GROUP,
 	}
 	err2 := that.Run()
 	if err2 != nil {
@@ -20,8 +21,8 @@ func RunThat(that *exec.Cmd) {
 
 func StartThat(that *exec.Cmd) {
 	that.SysProcAttr = &syscall.SysProcAttr{
-		HideWindow: true,
-		CreationFlags: windows.DETACHED_PROCESS | windows.CREATE_NEW_PROCESS_GROUP,                 
+		HideWindow:    true,
+		CreationFlags: windows.CREATE_NEW_PROCESS_GROUP,
 	}
 	err := that.Start()
 	if err != nil {
